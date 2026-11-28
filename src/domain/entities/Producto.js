@@ -10,14 +10,18 @@ export class Producto{
     if (typeof precio !== 'number' || Number.isNaN(precio) || precio <=0){
       throw new ValidacionError('El precio del debe ser mayor que 0')
     }
+this.sku.trim();
+this.nombre.trim();
+this.categoria = categoria;
+this.precio = precio;
+Object.freeze(this);
 
-    
   }
 }
 
 
 
-/** Producto del catálogo (vive en PostgreSQL). */
+/** Producto del catálogo (vive en PostgreSQL). 
 export class Producto {
   constructor({ sku, nombre, categoria = null, precio }) {
     if (typeof sku !== 'string' || sku.trim() === '') {
@@ -37,3 +41,4 @@ export class Producto {
     Object.freeze(this);
   }
 }
+*/
