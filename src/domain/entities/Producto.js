@@ -1,3 +1,22 @@
+
+export class Producto{
+  constructor ({sku, nombre, categoria = null, precio}){
+    if(typeof sku !== 'string' || sku.trim() === ''){
+      throw new ValidacionError('El SKU del producto es obligatorio');
+    }
+    if (typeof nombre !== 'string' || nombre.trim()=== ''){
+      throw new ValidacionError('El nombre del producto es oblogaotrio');
+    }
+    if (typeof precio !== 'number' || Number.isNaN(precio) || precio <=0){
+      throw new ValidacionError('El precio del debe ser mayor que 0')
+    }
+
+    
+  }
+}
+
+
+
 /** Producto del catálogo (vive en PostgreSQL). */
 export class Producto {
   constructor({ sku, nombre, categoria = null, precio }) {
